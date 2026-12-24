@@ -1,0 +1,16 @@
+{
+    "applicationType": "spring-boot",
+    "javaVersion": 21,
+    "maven": {
+        "command": "./mvnw",
+        "goals": "clean verify"
+    },
+    "artifacts": {
+        "path": "target/*.jar",
+        "fingerprint": true
+    },
+    "testing": {
+        "reportPath": "target/surefire-reports/*.xml",
+        "allowEmptyResults": true
+    }
+}

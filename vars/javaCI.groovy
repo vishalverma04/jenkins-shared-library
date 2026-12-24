@@ -2,11 +2,17 @@ import com.company.utils.BuildUtils
 
 def call() {
 
-    def utils = new BuildUtils(this)
+    def content = libraryResource('config/settings.json')
+
+    Map config = readJSON(
+        text: content,
+        returnPojo: true
+    )
+
+    def utils = new BuildUtils(this, config)
 
     utils.printBuildInfo()
-    utils.verifyJava()
-
+    utils.validateEnvironment()
     try {
         utils.buildMaven()
         utils.archiveJar()
