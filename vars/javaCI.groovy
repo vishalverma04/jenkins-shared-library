@@ -2,6 +2,8 @@ import com.company.utils.BuildUtils
 
 def call() {
 
+    echo "Company CI Library - Version 1.1.0"
+
     def content = libraryResource('config/settings.json')
 
     Map config = readJSON(
